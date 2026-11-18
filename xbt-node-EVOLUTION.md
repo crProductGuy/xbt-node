@@ -543,6 +543,30 @@ every add and commit, and run the leak grep as its own step before pushing, afte
 quietly left a file out while its message still named it. And because the install script will change, the zip's
 SHA-256 will too, so a new dated bundle and a short follow-up note will go to PyBLOCK with the changes.
 
+### 2026-11-07 to 11-17, session H (b71d8be3): the push guard on every repo, and the questions before the rest
+
+Goal, in the owner's words: "Run the D-063 brief", the first of the three enforcement layers chosen on 7 November
+(ALL-063), with the instruction to put the fail-closed question to him before building the other two.
+
+The push hook from session G now guards all thirteen repositories on this PC, not three. Repositories published
+under the owner's real name get a rule file with the network rules only, since those may carry his name but never
+his addresses; this repo keeps its full set. Installing is local, and nothing was pushed. Each repository was
+then test-pushed with `--dry-run` to an empty repository on the same disk, which forces a scan of the whole history
+while sending nothing anywhere. Eleven were clean, and the scans read between 900 and 34,000 lines each, so
+"clean" meant something. Two were blocked. One private repository carries the owner's real subnet at its tip and
+in its history; the other's only hit is a generic example address in a help message. Each became a register row
+with a recommendation (scrub before any push; replace the example). Neither was changed.
+
+The test also found a bug in the hook's own rules: the hardware-address pattern accepted mixed separators, so a
+time range like `19:53:18-19:56:38` read as a network card. It now requires one separator throughout, and the
+21-case hook test still passes.
+
+Two questions went to the owner before layers 2 and 3 (file writes, and GitHub issue or release text): fail
+closed or open when the rule file is missing (ALL-068, recommendation closed), and whether the network rules
+should apply in a repository whose own file lacks them until its scrub lands (ALL-069, recommendation yes, new
+addresses only). Both were open at the end of the session. The owner then froze `AGENTS.md` on this PC until a new
+version comes from the Mac; this work needs no change to it.
+
 ---
 
 ## Where things stand
