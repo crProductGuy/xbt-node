@@ -567,7 +567,7 @@ should apply in a repository whose own file lacks them until its scrub lands (AL
 addresses only). Both were open at the end of the session. The owner then froze `AGENTS.md` on this PC until a new
 version comes from the Mac; this work needs no change to it.
 
-### 2026-12-04, session I (95893614): a black screen on the node, and no fallback pool
+### 2026-12-04, session I (d05cd50c): a black screen on the node, and no fallback pool
 
 The owner's words: "look into the HP 14 over SSH. Its display is blank and has only a cursor icon on it. Moving
 the mouse doesn't restore open windows." The node itself was healthy throughout: the node, gateway and panel
