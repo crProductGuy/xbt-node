@@ -543,6 +543,60 @@ every add and commit, and run the leak grep as its own step before pushing, afte
 quietly left a file out while its message still named it. And because the install script will change, the zip's
 SHA-256 will too, so a new dated bundle and a short follow-up note will go to PyBLOCK with the changes.
 
+### 2026-11-07 to 11-17, session H (b71d8be3): the push guard on every repo, and the questions before the rest
+
+Goal, in the owner's words: "Run the D-063 brief", the first of the three enforcement layers chosen on 7 November
+(ALL-063), with the instruction to put the fail-closed question to him before building the other two.
+
+The push hook from session G now guards all thirteen repositories on this PC, not three. Repositories published
+under the owner's real name get a rule file with the network rules only, since those may carry his name but never
+his addresses; this repo keeps its full set. Installing is local, and nothing was pushed. Each repository was
+then test-pushed with `--dry-run` to an empty repository on the same disk, which forces a scan of the whole history
+while sending nothing anywhere. Eleven were clean, and the scans read between 900 and 34,000 lines each, so
+"clean" meant something. Two were blocked. One private repository carries the owner's real subnet at its tip and
+in its history; the other's only hit is a generic example address in a help message. Each became a register row
+with a recommendation (scrub before any push; replace the example). Neither was changed.
+
+The test also found a bug in the hook's own rules: the hardware-address pattern accepted mixed separators, so a
+time range like `19:53:18-19:56:38` read as a network card. It now requires one separator throughout, and the
+21-case hook test still passes.
+
+Two questions went to the owner before layers 2 and 3 (file writes, and GitHub issue or release text): fail
+closed or open when the rule file is missing (ALL-068, recommendation closed), and whether the network rules
+should apply in a repository whose own file lacks them until its scrub lands (ALL-069, recommendation yes, new
+addresses only). Both were open at the end of the session. The owner then froze `AGENTS.md` on this PC until a new
+version comes from the Mac; this work needs no change to it.
+
+### 2026-12-04, session I (d05cd50c): a black screen on the node, and no fallback pool
+
+The owner's words: "look into the HP 14 over SSH. Its display is blank and has only a cursor icon on it. Moving
+the mouse doesn't restore open windows." The node itself was healthy throughout: the node, gateway and panel
+processes kept their process IDs and every miner kept submitting work, except for four minutes described below.
+
+The diagnosis took four steps, and the first two were wrong. A screenshot taken inside X was solid black, so X
+itself was drawing black; the panel and backlight were fine. The top window was a full-screen frame owned by the
+window manager, and the X log held a few dozen graphics "page flip failed" warnings, so the first guess was a
+stalled compositor. Turning compositing off and on changed nothing. The window tree then showed the desktop window
+inside that frame, so the second guess was a desktop raised above everything. Restarting the desktop moved it out,
+but the empty frame stayed on top. Asking the window manager to hand over to a fresh copy gave the real answer:
+after 26 days it no longer answered at all, ignoring both the handover and a polite stop. A forced stop of that one
+process, by its process ID and at the owner's word (the permission check had rightly refused it before he said
+so), let the desktop session start a fresh window manager, and the windows came back. Each step was put to the
+owner as a numbered choice first (XN-340 to XN-343).
+
+A busy cursor stayed, and clicks seemed to do nothing. One click then put the laptop to sleep, its only sleep in
+26 days (by the kernel's suspend counter), and it dropped off the network for about four minutes. A centred
+apple with stylised script, most likely Devuan Excalibur's artwork, was on screen; Esc woke it, with uptime and
+the node untouched. Lesson for the agent: when the desktop answers nothing, ask what the owner is clicking, and
+suggest holding off.
+
+What the outage showed: during those four minutes the miners had nowhere to go. Their second pool is dead
+because PyBLOCK has turned off its Stratum V1 ports, so every miner must mine through a DATUM gateway (the
+owner, XN-344). A second node was considered and declined: there is no spare drive for a second block store
+(XN-345). The owner's plan instead is for the household power-watch laptop, when it is built, to watch this node
+and alert him when it is down. Not built here. Left unknown: what wedged the window manager (the kernel log
+needs sudo) and what started the sleep.
+
 ---
 
 ## Where things stand
